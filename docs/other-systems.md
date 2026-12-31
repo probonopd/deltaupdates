@@ -10,8 +10,9 @@ extract or mount other images first.)
 
 Two versions of the example system in squashfs differ by 10.9 MB of 793 MB with
 128 KB blocks and by 20.4 MB of 730 MB with 1 MB blocks, see
-[results](results.md). No ordering, alignment or patch was needed. What follows
-was not tested:
+[results](results.md). No ordering, alignment or patch was needed. AppImages were
+measured in more detail: see [zsync-friendly squashfs AppImages](appimage.md),
+which also tried fragments and fixed file times. `-sort` was not tried.
 
 - Data is compressed block by block per file (`-b`, default 128 KB, up to 1 MB),
   so a file that only moves keeps its compressed bytes and zsync should find

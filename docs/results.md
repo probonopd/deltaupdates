@@ -115,4 +115,5 @@ than with 16 MiB (rough, from six samples).
   pessimistic.
 - The comparison tools are not zsync; confirm with a real client.
 - Effects on boot time and read speed of alignment were not measured.
-- EROFS, ext4 and other formats were not measured at all.
+- EROFS, ext4 and other formats were not measured at all. More squashfs figures
+  are in [zsync-friendly squashfs AppImages](appimage.md).

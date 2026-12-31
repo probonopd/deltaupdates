@@ -16,6 +16,8 @@ Python 3.9+ with `numpy` and `zstandard`. No test data is included;
 | `check_ufs.py` | consistency check of a raw UFS2 image, for systems without `fsck_ffs` |
 | `order_image.sh` | UFS2 image in age order, with aligned directories (needs bsdtar, makefs) |
 | `zsync_trial.sh` | run zsync or zsync2 against a local server and check the result |
+| `zsync_measure.py` | run zsync against a local server; bytes, requests and ranges as JSON |
+| `appimage_repack.py` | repack two AppImages with chosen squashfs settings and measure each (needs squashfs-tools) |
 | `rangeserver.py` | local HTTP server with range requests |
 | `make_uzip.py` | write mkuzip's format on systems without mkuzip, for experiments |
 | `make_synthetic.py` | small synthetic pair of trees |
