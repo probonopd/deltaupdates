@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: BSD-2-Clause
 # Copyright (c) 2026 Simon Peter
 """Local HTTP server with single and multi range requests, to run zsync against.
-Listens on 127.0.0.1 only. --stats counts the bytes of the bodies sent."""
+Listens on 127.0.0.1 only. --stats logs the bytes of the bodies sent and the ranges asked for."""
 import argparse
 import functools
 import http.server
@@ -17,10 +17,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
-    def count(self, n):
+    def count(self, n, ranges):
         if self.stats:
             with open(self.stats, "a") as f:
-                f.write("%s %d\n" % (self.path, n))
+                f.write("%s %d %d\n" % (self.path, n, ranges))
 
     def do_HEAD(self):
         self.serve(False)
@@ -74,7 +74,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         self.end_headers()
         if not body:
             return
-        self.count(length)
+        self.count(length, len(ranges))
         with open(path, "rb") as f:
             for h, start, n in parts:
                 self.wfile.write(h)
@@ -92,7 +92,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root")
     p.add_argument("-p", "--port", type=int, default=8765, help="0 picks a free one")
-    p.add_argument("--stats", help="append 'path bytes' for every response")
+    p.add_argument("--stats", help="append 'path bytes ranges' for every response")
     p.add_argument("--port-file", help="write the port number here")
     a = p.parse_args()
     if a.stats:
