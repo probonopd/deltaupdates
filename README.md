@@ -1,4 +1,3 @@
-<!-- SPDX-License-Identifier: BSD-2-Clause -->
 # Small delta updates for large images
 
 zsync and [zsync2](https://github.com/AppImageCommunity/zsync2) update a large file by downloading only the blocks the user
@@ -50,7 +49,6 @@ Measured means a real build or real data; estimated means a model, see
 | 256 KB and more, complete system written with the patched makefs | 16.0 MB in all | compressed size 878 instead of 885 MB | measured, against a made-up older version |
 | Smaller clusters, no alignment | none | image 3 to 12% larger | download measured on a test set, size estimated |
 | zstd level 15 instead of 19 | 5% less | image 6.5% larger | same |
-| Remove a stray core dump | 66 MB of the changing part | none | observed |
 
 ## Checklist
 
@@ -81,5 +79,3 @@ Measured means a real build or real data; estimated means a model, see
 - Skills: [build a delta-friendly ISO](skills/build-delta-friendly-iso/SKILL.md),
   [measure delta updates](skills/measure-delta-updates/SKILL.md)
 - [Tools](research/README.md)
-
-License: [BSD-2-Clause](LICENSE).
