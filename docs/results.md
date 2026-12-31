@@ -80,6 +80,17 @@ mksquashfs without any ordering or alignment:
 A file starts a new block in squashfs, so a change does not reach its neighbors.
 Larger blocks make a smaller image and larger updates.
 
+Real builds of two Linux ISOs, one day apart, with a day of package updates in
+them (what zsync2 finds in the older ISO, 2048-byte blocks; the rest was not
+downloaded):
+
+| ISO | Size | Not in the older one |
+|---|---|---|
+| Arch Linux based, 1 MB blocks | 1863 MB | 76 MB (4.1%) |
+| Devuan based, 128 KB blocks | 1481 MB | 313 MB (21.1%) |
+
+The reason for the difference has not been looked into.
+
 ## SD card image, compressed as a whole
 
 A UFS2 image for writing to a card (read-write), compressed with
