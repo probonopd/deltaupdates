@@ -68,10 +68,11 @@ for f in $M/ffs.c $M/makefs.c $M/mtree.c $M/walk.c $M/ffs/*.c \
     sys/ufs/ffs/ffs_tables.c lib/libnetbsd/strsuftoll.c lib/libnetbsd/efun.c \
     "$HERE/shims/shims.c"; do
     n=$((n + 1))
-    "${CC:-gcc}" -c -O2 -w -std=gnu11 -DHAVE_STRUCT_STAT_ST_FLAGS=0 \
+    # Only a missing declaration matters: it cuts large numbers and pointers short.
+    "${CC:-gcc}" -c -O2 -Wno-all -Werror=implicit-function-declaration -std=gnu11 -DHAVE_STRUCT_STAT_ST_FLAGS=0 \
         -include "$HERE/shims/compat.h" -I"$HERE/shims" -I"$WORK/include" \
         -I$M -I$M/ffs -Icontrib/mtree -Icontrib/mknod -Ilib/libnetbsd \
-        "$f" -o "$WORK/o/$n.o"
+        "$f" -o "$WORK/o/$n.o" 2>"$WORK/log" || { cat "$WORK/log" >&2; exit 1; }
 done
 "${CC:-gcc}" -o "$OUT" "$WORK"/o/*.o -lbsd
 echo "wrote $OUT"

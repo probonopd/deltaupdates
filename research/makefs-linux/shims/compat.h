@@ -70,4 +70,14 @@ typedef int64_t accmode_t;
 #undef EINTEGRITY
 #define EINTEGRITY 97
 
+/* FreeBSD declares these in headers that Linux has without them. */
+struct passwd;
+int uid_from_user(const char *, uid_t *);
+int gid_from_group(const char *, gid_t *);
+int setpassent(int);
+int setgroupent(int);
+int strtofflags(char **, u_long *, u_long *);
+void errc(int, int, const char *, ...);
+long long strsuftoll(const char *, const char *, long long, long long);
+
 #endif
