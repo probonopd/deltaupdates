@@ -47,6 +47,8 @@ Measured means a real build or real data; estimated means a model, see
 | Same, 1 MB and more | 68 MB to 13.6 MB | more padding | estimated |
 | Same, 256 KB and more | 68 MB to 11.2 MB, compressed size unchanged | more padding | estimated |
 | 256 KB and more, complete system written with the patched makefs | 16.0 MB in all | compressed size 878 instead of 885 MB | measured, against a made-up older version |
+| Same, two real CI builds a few commits apart | 29.8 MB of 929 MB (3.2%), with zsync2 from the release server | - | measured |
+| The same change in a squashfs image, 128 KB blocks, no ordering or alignment | 10.9 MB of 793 MB (1.4%) | none | measured, against a made-up older version |
 | Smaller clusters, no alignment | none | image 3 to 12% larger | download measured on a test set, size estimated |
 | zstd level 15 instead of 19 | 5% less | image 6.5% larger | same |
 

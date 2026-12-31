@@ -60,6 +60,41 @@ The images are real, the older version is made up as described in
 the previous section. The difference to the 11.2 MB of the model is what the
 model leaves out, such as inodes and directories.
 
+## Two real builds with alignment
+
+The previous ISO was updated to the next with zsync2 and the published `.zsync`
+file (2048-byte blocks), from the release server: 29.8 MB of 929 MB (3.2%) in
+1178 requests, result identical. Between the builds, a few commits were made to
+one of the repositories, which is in the image with its sources and history.
+
+## squashfs
+
+The same two versions of the complete system in squashfs images, made with
+mksquashfs without any ordering or alignment:
+
+| Options | Image | To download |
+|---|---|---|
+| `-comp xz` (128 KB blocks) | 793 MB | 10.9 MB (1.4%) |
+| `-comp xz -Xbcj x86 -b 1M -Xdict-size 1M` | 730 MB | 20.4 MB (2.8%) |
+
+A file starts a new block in squashfs, so a change does not reach its neighbors.
+Larger blocks make a smaller image and larger updates.
+
+## SD card image, compressed as a whole
+
+A UFS2 image for writing to a card (read-write), compressed with
+`xz -9 --block-size=4MiB`, files in age order, partition and directories at
+multiples of 4 MiB:
+
+| Directories aligned from | To download |
+|---|---|
+| 1 MiB | 32.3 MB |
+| 4 MiB | 41.5 MB |
+
+`xz -T0` alone compresses 192 MB at a time at level 9, and all of it changes with
+one byte. Smaller blocks cost size: about 6% more with 4 MiB and 27% with 1 MiB
+than with 16 MiB (rough, from six samples).
+
 ## Limits
 
 - One project, one OS, one file system writer, zstd.
@@ -69,4 +104,4 @@ model leaves out, such as inodes and directories.
   pessimistic.
 - The comparison tools are not zsync; confirm with a real client.
 - Effects on boot time and read speed of alignment were not measured.
-- squashfs, EROFS, ext4 and other formats were not measured at all.
+- EROFS, ext4 and other formats were not measured at all.

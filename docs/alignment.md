@@ -59,6 +59,8 @@ The patch for FreeBSD's `makefs` (`research/makefs-linux/align.patch`, option
 `-o align=<bytes>`, manifest keyword `tags=align`) closes all free space before a
 tagged directory, fills the file system strictly in order from there, rounds
 inode numbers up to a block of inodes and derives generation numbers from them.
+When all files are written, the gaps are freed again, so that the file system can
+also be used read-write.
 
 The boundary must be a multiple of the file system block size. 1,044,480, the
 largest cluster `mkuzip` accepts, is no multiple of 32 KB, so 1,015,808 (31

@@ -1,12 +1,17 @@
 <!-- SPDX-License-Identifier: BSD-2-Clause -->
 # Other image formats
 
-Nothing on this page was measured here. It maps the principles to other formats;
+Only squashfs was measured here. This page maps the principles to other formats;
 check each with `research/compare_files.py`, `research/block_delta.py` and a real
 zsync run. (`compare_files.py` reads only ISO9660, uzip, UFS2 and directories:
 extract or mount other images first.)
 
-## squashfs (untested)
+## squashfs (measured without options for order)
+
+Two versions of the example system in squashfs differ by 10.9 MB of 793 MB with
+128 KB blocks and by 20.4 MB of 730 MB with 1 MB blocks, see
+[results](results.md). No ordering, alignment or patch was needed. What follows
+was not tested:
 
 - Data is compressed block by block per file (`-b`, default 128 KB, up to 1 MB),
   so a file that only moves keeps its compressed bytes and zsync should find

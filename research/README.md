@@ -13,6 +13,7 @@ Python 3.9+ with `numpy` and `zstandard`. No test data is included;
 | `cluster_size.py` | estimated compressed size and decompression time per cluster size |
 | `make_older.py` | make up an older version of a tree |
 | `git_packs.py` | how much of a git pack changes between two commits |
+| `check_ufs.py` | consistency check of a raw UFS2 image, for systems without `fsck_ffs` |
 | `order_image.sh` | UFS2 image in age order, with aligned directories (needs bsdtar, makefs) |
 | `zsync_trial.sh` | run zsync or zsync2 against a local server and check the result |
 | `rangeserver.py` | local HTTP server with range requests |
@@ -38,15 +39,15 @@ your user and group.
 
 ## What has been run
 
-On Linux (x86-64, gcc 13, bsdtar 3.7, zsync 0.6.2), with synthetic input: all of
+On Linux (x86-64, gcc 13, bsdtar 3.7, zsync 0.6.2, zsync2), with synthetic input: all of
 the above and every tool in the table. The makefs build used FreeBSD
 releng/15.1. In addition, the uzip and UFS2 reader read a real live ISO made by
 `mkuzip` and `makefs`: all clusters decompressed and the checksums of its 26 git
 packs matched.
 
-Not run: `zsync_trial.sh` with zsync2; `git_packs.py` against a remote server
+Not run: `git_packs.py` against a remote server
 (only a local `file://` repository); the output of `make_uzip.py` with the
-FreeBSD kernel; the build of `align.patch` on FreeBSD with these scripts.
+FreeBSD kernel.
 
 ## Limits
 
