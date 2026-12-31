@@ -7,22 +7,27 @@ settings, and updated against a local server.
 
 ## Recommendations
 
-**1. Use zstd level 22 with 256 KB blocks.**
+**1. Use zstd with 128 KB blocks.** This is what appimagetool does by default, at
+level 15, so there is nothing to set. Larger blocks or other compressors can make
+updates smaller, but reading gets slower (see the times below).
+
+Level 22 reads as fast and gives about 1% smaller updates (LibreOffice 3.8%,
+Krita none) and images under 1% smaller, but packing takes 3 to 4 times as long:
+
+    appimagetool --mksquashfs-opt -Xcompression-level --mksquashfs-opt 22 AppDir
+
+If slower reads are acceptable, add 256 KB blocks:
 
     appimagetool --mksquashfs-opt -Xcompression-level --mksquashfs-opt 22 \
                  --mksquashfs-opt -b --mksquashfs-opt 256K AppDir
 
-appimagetool defaults to zstd with 128 KB blocks (and `mksquashfs` to level 15);
-a later `-b` overrides its own. Against zstd 15 with 128 KB blocks this gave 3%
-less download and 4% smaller images (geometric means of eight). Against what the
-projects publish now, the download fell on all eight, from 0.6% (Krita) to 17%
-(LibreOffice, which publishes gzip). The price: a block takes about 1.8 times as
-long to decompress as with 128 KB (0.42 against 0.23 ms), and packing is several
-times slower. If start-up time matters most, use zstd 22 with 128 KB: the same
-read speed as zstd with 128 KB today, but only about 1% gain over level 15.
+Against level 15 with 128 KB blocks this gave 3% less download and 4% smaller
+images (geometric means of eight; ImHex 6% less download). A block then takes
+about 1.8 times as long to decompress (0.42 against 0.23 ms).
 
-**2. If you publish gzip, switch to zstd.** With the setting above QOwnNotes gets 12% less download and
-13% smaller, LibreOffice 17% and 10%. Check the runtime first: it must be able to
+**2. If you publish gzip, switch to zstd.** With level 15 and 128 KB blocks
+QOwnNotes gets 9% less download and a 9% smaller image, LibreOffice 14% and 8%.
+Check the runtime first: it must be able to
 read zstd. LibreOffice's published runtime is an older one (it needs
 libfuse 2) that shows no zstd support, so it must be replaced too.
 
