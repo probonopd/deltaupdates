@@ -77,6 +77,8 @@ Measured means a real build or real data; estimated means a model, see
 - [What to look for in the contents](docs/contents.md)
 - [What is still large](docs/what-is-still-large.md)
 - [Results, method and limits](docs/results.md)
+- [zsync-friendly squashfs AppImages](docs/appimage.md): recommendations from
+  measurements on eight applications
 - [Other image formats](docs/other-systems.md)
 - Skills: [build a delta-friendly ISO](skills/build-delta-friendly-iso/SKILL.md),
   [measure delta updates](skills/measure-delta-updates/SKILL.md)
