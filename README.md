@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: BSD-2-Clause -->
 # Small delta updates for large images
 
-zsync and zsync2 update a large file by downloading only the blocks the user
+zsync and [zsync2](https://github.com/AppImageCommunity/zsync2) update a large file by downloading only the blocks the user
 does not already have. For live ISOs and other system images this can save most
 of the download - or almost nothing, if the image is built without regard to it.
 This repository collects how to build images so that it works, what each measure
